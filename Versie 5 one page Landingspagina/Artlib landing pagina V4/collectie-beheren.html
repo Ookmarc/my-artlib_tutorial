@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Collectie beheren · Artlib Tutorial</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <script defer src="assets/app.js"></script>
+
+  <style>
+    /* ——— Beheer UI (pagina-specifiek) ——— */
+    .manager-intro p { margin-top: 0 }
+    .manager-toolbar {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      margin: 16px 0 10px;
+    }
+    .manager-toolbar .local-search {
+      position: relative;
+    }
+    .manager-toolbar .local-search input{
+      width:100%; padding:10px 38px; border:1px solid #e5e5e5; border-radius:10px; outline:none;
+    }
+    .manager-toolbar .local-search svg{
+      position:absolute; left:10px; top:50%; transform:translateY(-50%); opacity:.5;
+    }
+    .view-toggle { display:flex; gap:8px }
+    .view-toggle .toggle {
+      border:1px solid #0b0b0c; border-radius:10px; padding:8px 12px; background:#fff; text-decoration:none; font-weight:700;
+    }
+    .view-toggle .toggle[aria-pressed="true"] { background:#0b0b0c; color:#fff }
+
+    .filters { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 18px }
+    .chip {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:8px 12px; border:1px solid #e5e5e5; border-radius:999px; background:#fafafa; font-weight:600; text-decoration:none;
+    }
+    .chip .dot{ width:8px; height:8px; border-radius:50%; background:#bbb }
+    .chip[data-type="Photography"] .dot{ background:#888 }
+    .chip[data-type="Painting"] .dot{ background:#555 }
+    .chip[data-type="Drawing"] .dot{ background:#777 }
+    .chip[data-type="Sculpture"] .dot{ background:#333 }
+    .chip[data-type="Architecture"] .dot{ background:#999 }
+    .chip[data-type="Other"] .dot{ background:#aaa }
+
+    /* Tegelweergave (compact) */
+    .gallery { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:14px }
+    .card {
+      border:1px solid #e5e5e5; border-radius:12px; overflow:hidden; background:#fff;
+    }
+    .card .thumb { aspect-ratio: 4/3; background:#f4f4f4; display:block; width:100%; object-fit:cover }
+    .card .meta { padding:10px 12px }
+    .meta .title { font-weight:800; margin:0 0 4px }
+    .meta .byline { color:#5b5b5f; font-size:.95rem; margin:0 }
+    .meta .tags { margin-top:8px; display:flex; gap:8px; flex-wrap:wrap }
+    .tag { font-size:.85rem; padding:4px 8px; border:1px solid #eee; border-radius:999px; background:#fafafa }
+
+    /* Lijstweergave (uitgebreid) */
+    .table-wrap{ margin-top:16px; border:1px solid #e5e5e5; border-radius:12px; overflow:auto }
+    table.collection { width:100%; border-collapse:collapse; background:#fff }
+    table.collection th, table.collection td { padding:12px 14px; border-bottom:1px solid #eee; text-align:left; vertical-align:middle }
+    table.collection th { font-size:.9rem; color:#5b5b5f; font-weight:700; letter-spacing:.02em }
+    table.collection tr:last-child td { border-bottom:none }
+    table.collection .t-thumb { width:84px }
+    table.collection .t-thumb img { width:72px; height:54px; object-fit:cover; border-radius:6px; background:#f4f4f4; border:1px solid #eee }
+
+    /* Helper blokken */
+    .section-title { display:flex; align-items:center; gap:8px; margin:22px 0 10px }
+    .section-title small { color:#5b5b5f }
+    @media (max-width: 900px){
+      .gallery{ grid-template-columns:1fr 1fr }
+      .manager-toolbar{ grid-template-columns:1fr }
+    }
+    @media (max-width: 600px){
+      .gallery{ grid-template-columns:1fr }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Bovenbalk -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">ARTLIB TUTORIAL</div>
+      <div class="search">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15z"
+                stroke="#6c6c70" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="search" placeholder="Zoek op deze site…" />
+        <div class="results"></div>
+      </div>
+      <a class="btn" href="kunst-toevoegen.html">← Kunst toevoegen</a>
+    </div>
+  </div>
+
+  <!-- Inhoud -->
+  <div class="container">
+    <article class="page">
+      <h1>Collectie beheren</h1>
+      <div class="rule"></div>
+
+      <section class="manager-intro">
+        <p><strong>Beheer hier de kunstwerken als Museum Editor.</strong> Je kunt hier ook kunst toevoegen of verwijderen.</p>
+      </section>
+
+      <!-- Beheer-toolbar: lokale zoekbalk, weergave-toggle -->
+      <div class="manager-toolbar" aria-label="Collectiebeheer bediening">
+        <div class="local-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15z" stroke="#6c6c70" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input type="search" placeholder="Zoek in de collectie (titel, kunstenaar, type)…" aria-label="Zoek in de collectie"/>
+        </div>
+        <div class="view-toggle" role="group" aria-label="Weergave">
+          <a class="toggle" href="#view-grid" aria-pressed="true">Tegel (compact)</a>
+          <a class="toggle" href="#view-list" aria-pressed="false">Lijst (uitgebreid)</a>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <h2 class="section-title">Filters <small>(filter op ‘Art type’)</small></h2>
+      <div class="filters" aria-label="Art types">
+        <a class="chip" href="#type-photography" data-type="Photography"><span class="dot"></span> Photography</a>
+        <a class="chip" href="#type-painting" data-type="Painting"><span class="dot"></span> Painting</a>
+        <a class="chip" href="#type-drawing" data-type="Drawing"><span class="dot"></span> Drawing</a>
+        <a class="chip" href="#type-sculpture" data-type="Sculpture"><span class="dot"></span> Sculpture</a>
+        <a class="chip" href="#type-architecture" data-type="Architecture"><span class="dot"></span> Architecture</a>
+        <a class="chip" href="#type-other" data-type="Other"><span class="dot"></span> Other</a>
+      </div>
+
+      <div class="rule"></div>
+
+      <!-- Tegelweergave (compact) -->
+      <section id="view-grid" aria-label="Tegelweergave">
+        <h2 class="section-title">Tegel weergave <small>(compact)</small></h2>
+        <div class="gallery">
+          <!-- Voorbeeldkaarten (vervang plaatjes door eigen thumbnails) -->
+          <article class="card">
+            <img class="thumb" src="assets/img/placeholder-art-1.jpg" alt="Afbeelding – voorbeeldkunstwerk">
+            <div class="meta">
+              <p class="title">Titel van het werk</p>
+              <p class="byline">Kunstenaar</p>
+              <div class="tags">
+                <span class="tag">Painting</span>
+                <span class="tag">Project: Exhibition</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="thumb" src="assets/img/placeholder-art-2.jpg" alt="Afbeelding – voorbeeldkunstwerk">
+            <div class="meta">
+              <p class="title">Stadsgezicht</p>
+              <p class="byline">A. Fotograaf</p>
+              <div class="tags">
+                <span class="tag">Photography</span>
+                <span class="tag">Media: Audio, Text</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="thumb" src="assets/img/placeholder-art-3.jpg" alt="Afbeelding – voorbeeldkunstwerk">
+            <div class="meta">
+              <p class="title">Bronzen beeld</p>
+              <p class="byline">B. Beeldhouwer</p>
+              <div class="tags">
+                <span class="tag">Sculpture</span>
+                <span class="tag">Project: Depot</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="rule"></div>
+
+      <!-- Lijstweergave (uitgebreid) -->
+      <section id="view-list" aria-label="Lijstweergave">
+        <h2 class="section-title">Lijst weergave <small>(uitgebreid)</small></h2>
+        <div class="table-wrap">
+          <table class="collection">
+            <thead>
+              <tr>
+                <th class="t-thumb">Afbeelding</th>
+                <th>Titel</th>
+                <th>Kunstenaar</th>
+                <th>Type</th>
+                <th>Project</th>
+                <th>Media</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="t-thumb"><img src="assets/img/placeholder-art-1.jpg" alt=""></td>
+                <td>Titel van het werk</td>
+                <td>Kunstenaar</td>
+                <td>Painting</td>
+                <td>Exhibition</td>
+                <td>Audio, Text</td>
+              </tr>
+              <tr>
+                <td class="t-thumb"><img src="assets/img/placeholder-art-2.jpg" alt=""></td>
+                <td>Stadsgezicht</td>
+                <td>A. Fotograaf</td>
+                <td>Photography</td>
+                <td>Tour</td>
+                <td>Image, Text</td>
+              </tr>
+              <tr>
+                <td class="t-thumb"><img src="assets/img/placeholder-art-3.jpg" alt=""></td>
+                <td>Bronzen beeld</td>
+                <td>B. Beeldhouwer</td>
+                <td>Sculpture</td>
+                <td>Depot</td>
+                <td>3D, Audio</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="rule"></div>
+
+      <!-- Extra uitleg / tips -->
+      <section>
+        <h2>Tips</h2>
+        <ul class="bullets">
+          <li>Gebruik de <strong>Zoekfunctie</strong> om snel te filteren op titel, kunstenaar of type.</li>
+          <li>Schakel tussen <strong>Tegel</strong> en <strong>Lijst</strong> afhankelijk van je taak: visueel scannen vs. gedetailleerd beheren.</li>
+          <li>Houd de <strong>media</strong> per kunstwerk compleet (beeld, audio, tekst, 3D) zodat projecten direct inzetbaar zijn.</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer>© Artlib — tutorialsite</footer>
+  </div>
+</body>
+</html>

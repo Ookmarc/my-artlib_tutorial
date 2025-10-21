@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Afbeelding toevoegen · Artlib Tutorial</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <script defer src="assets/app.js"></script>
+
+  <style>
+    figure.placeholder {
+      margin-top: 24px;
+      text-align: center;
+    }
+    figure.placeholder img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #e3e3e3;
+      background: #f6f6f6;
+    }
+    figure.placeholder figcaption {
+      font-size: 0.9rem;
+      color: #5b5b5f;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Bovenbalk -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">ARTLIB TUTORIAL</div>
+      <div class="search">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15z"
+                stroke="#6c6c70" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="search" placeholder="Zoek op deze site…" />
+        <div class="results"></div>
+      </div>
+      <a class="btn" href="kunst-toevoegen.html">← Kunst toevoegen</a>
+    </div>
+  </div>
+
+  <!-- Inhoud -->
+  <div class="container">
+    <article class="page">
+      <h1>Afbeelding van kunstwerken toevoegen</h1>
+      <div class="rule"></div>
+
+      <p><strong>Navigeer naar:</strong> <em>Library &gt; Art &gt; Add Art</em></p>
+
+      <p>Kies het type kunstwerk en upload een <strong>JPEG-afbeelding van hoge kwaliteit</strong> (max. 5 MB).  
+      Voor sculpturen: upload foto’s vanuit verschillende perspectieven.</p>
+
+      <p>Elk type kunstwerk heeft een eigen <strong>herkenningsfoto</strong> of <strong>marker</strong> nodig.  
+      Dit is de afbeelding die de Artlib app gebruikt om het kunstwerk te herkennen.</p>
+
+      <p>Kies bij het uploaden van een afbeelding altijd voor een JPEG-afbeelding van hoge kwaliteit waarin het kunstwerk goed te herkennen is (maximaal 5 MB).  
+      De Artlib app gebruikt deze afbeeldingen ook om het kunstwerk in <strong>augmented reality</strong> weer te geven in het projecttype <em>Depot</em>.</p>
+
+      <p><strong>Voor sculpturen geldt een uitzondering:</strong>  
+      omdat kunstwerken van dit type driedimensionaal zijn, is één foto niet voldoende voor de Artlib app om het werk te herkennen.  
+      Voeg daarom meerdere foto’s toe vanuit verschillende perspectieven.</p>
+
+      <div class="rule"></div>
+
+      <!-- Placeholder afbeelding -->
+      <figure class="placeholder">
+        <img src="assets/img/add-art-foto-placeholder.jpg"
+             alt="Add Art foto (placeholder)">
+        <figcaption>[Add art foto]</figcaption>
+      </figure>
+
+    </article>
+
+    <footer>© Artlib — tutorialsite</footer>
+  </div>
+</body>
+</html>

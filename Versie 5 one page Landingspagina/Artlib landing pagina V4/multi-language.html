@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Multi language · Artlib Tutorial</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <script defer src="assets/app.js"></script>
+
+  <style>
+    /* Compacte checklist stijl */
+    .checklist {
+      margin-top: 32px;
+      padding: 24px;
+      border: 1px solid #e2e2e2;
+      border-radius: 12px;
+      background: #fafafa;
+    }
+    .checklist h3 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .checklist ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+      font-size: 1rem;
+    }
+    .checklist li::before {
+      content: "✔";
+      color: #22aa66;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Bovenbalk -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">ARTLIB TUTORIAL</div>
+      <div class="search">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15z"
+                stroke="#6c6c70" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="search" placeholder="Zoek op deze site…" />
+        <div class="results"></div>
+      </div>
+      <a class="btn" href="personalisatie.html">← Personalisatie</a>
+    </div>
+  </div>
+
+  <!-- Inhoud -->
+  <div class="container">
+    <article class="page">
+      <h1>Multi language</h1>
+      <div class="rule"></div>
+
+      <p>Artlib is gebouwd voor een internationaal publiek. Alles wat je in de portal toevoegt kan meertalig worden ingericht. In de Artlib app kunnen bezoekers hun voorkeurstaal aangeven. Dat betekent dat het museum geen losse projecten hoeft te maken voor elke taal, maar dat de app zelf de media toont in de voorkeurstaal van de bezoeker.</p>
+
+      <h2>Hoe het werkt</h2>
+      <p>Het werkt zo: het museum heeft de media in drie talen geüpload in my.artlib.nl. In de app kiest de bezoeker zijn voorkeurstaal door de instellingenpagina te openen nadat het project gedownload is. De app laat dan automatisch alle media zien in die taal.</p>
+
+      <div class="rule"></div>
+
+      <h2>Talen toevoegen aan je museumprofiel</h2>
+      <p>Zie je bij het uploaden van media in my.artlib.nl niet de optie om media meertalig te uploaden? Voeg dan als volgt de taal toe aan jouw museumaccount:</p>
+      <ul class="bullets">
+        <li><strong>Museumaccount &gt; Locale &gt; Languages</strong></li>
+      </ul>
+      <p><em>Let op:</em> vergeet niet ook de bestandsnamen overzichtelijk te houden per taal, zodat het beheren later eenvoudig blijft.</p>
+
+      <h2>Talen koppelen aan projecten</h2>
+      <p>Elke keer dat je een project maakt (<strong>Exhibition</strong>, <strong>Depot</strong> of <strong>Tour</strong>), kun je per mediatype aangeven in welke talen dit beschikbaar is.</p>
+
+      <h2>Automatisch matchen</h2>
+      <p>Zodra een bezoeker zijn taal instelt, filtert de app alle media. Alleen de versies in die taal verschijnen bij de kunstwerken.</p>
+
+      <div class="rule"></div>
+
+      <h2>Belangrijk</h2>
+      <p><strong>Let op:</strong> Wanneer de instellingenpagina voor het downloaden of starten van het project wordt aangeklikt, wordt de optie voor <em>multi language</em> niet getoond.</p>
+
+      <!-- ✅ Compacte checklist -->
+      <div class="checklist">
+        <h3>Checklist — Multi language instellen</h3>
+        <ul>
+          <li>Voeg de gewenste talen toe in <strong>Museumaccount &gt; Locale &gt; Languages</strong>.</li>
+          <li>Upload media in alle talen binnen <strong>my.artlib.nl</strong>.</li>
+          <li>Controleer bestandsnamen per taal voor overzichtelijk beheer.</li>
+          <li>Koppel de juiste talen aan elk project (Exhibition, Depot of Tour).</li>
+          <li>Test de taalinstellingen in de Artlib app door een voorkeurstaal te kiezen.</li>
+        </ul>
+      </div>
+
+    </article>
+
+    <footer>© Artlib — tutorialsite</footer>
+  </div>
+</body>
+</html>

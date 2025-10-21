@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Media toevoegen · Artlib Tutorial</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <script defer src="assets/app.js"></script>
+
+  <style>
+    /* Grid van 8 mediatype-knoppen (tegels) */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .media-tile {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      min-height: 130px;
+      padding: 16px 18px;
+      font-weight: 800;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #0b0b0c;
+      background: var(--chip, #efefe9);
+      border: 1px solid var(--line, #e8e8e6);
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .media-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0,0,0,.10);
+      background: #e7e7e1;
+    }
+    .media-tile .arrow { font-weight: 700; margin-left: 6px }
+    .media-tile .label {
+      position: absolute; top: 10px; left: 12px;
+      font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: #6a6a6d;
+    }
+    @media (max-width: 1000px) {
+      .media-grid { grid-template-columns: repeat(3, 1fr) }
+    }
+    @media (max-width: 720px) {
+      .media-grid { grid-template-columns: repeat(2, 1fr) }
+    }
+    @media (max-width: 520px) {
+      .media-grid { grid-template-columns: 1fr }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Bovenbalk -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">ARTLIB TUTORIAL</div>
+      <div class="search">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15z"
+                stroke="#6c6c70" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="search" placeholder="Zoek op deze site…" />
+        <div class="results"></div>
+      </div>
+      <a class="btn" href="portal.html">← De Portal</a>
+    </div>
+  </div>
+
+  <!-- Inhoud -->
+  <div class="container">
+    <article class="page">
+      <h1>Media toevoegen</h1>
+      <div class="rule"></div>
+
+      <p><strong>Voeg media toe via:</strong> <em>Library &gt; Media &gt; Add Media</em>.</p>
+      <p>Naarmate je kunstwerken aan de library toevoegt, voeg je hier ook de <strong>media</strong> toe die bezoekers straks kunnen lezen, zien of beluisteren. Artlib ondersteunt bijna alle mediatypes. Elk mediatype kan op verschillende manieren terugkomen in de app.</p>
+<p>Tip: werk met duidelijke bestandsnamen per taal/versie (zoals <code>NL_Introductie.mp3</code>, <code>EN_Intro.mp3</code>) en leg per project vast welke talen en media beschikbaar zijn.</p>
+<div class="rule"></div>
+
+      <h2>Ondersteunde mediatypes</h2>
+
+      <!-- 8 mediatype-knoppen -->
+      <div class="media-grid" aria-label="Mediatypes">
+        <a class="media-tile" href="audio.html">
+          <span class="label">Mediatype</span>
+          Audio <span class="arrow">→</span>
+        </a>
+        <a class="media-tile" href="video.html">
+          <span class="label">Mediatype</span>
+          Video <span class="arrow">→</span>
+        </a>
+        <a class="media-tile" href="afbeelding.html">
+          <span class="label">Mediatype</span>
+          Afbeelding <span class="arrow">→</span>
+        </a>
+        <a class="media-tile" href="tekst.html">
+          <span class="label">Mediatype</span>
+          Tekst <span class="arrow">→</span>
+        </a>
+        <a class="media-tile" href="animatie.html">
+          <span class="label">Mediatype</span>
+          Animatie <span class="arrow">→</span>
+        </a>
+        <a class="media-tile" href="call-to-action.html">
+          <span class="label">Mediatype</span>
+          Call to action <span class="arrow">→</span>
+        </a>
+        <a class="media-tile" href="object-info.html">
+          <span class="label">Mediatype</span>
+          Object info <span class="arrow">→</span>
+        </a>
+        <a class="media-tile" href="object-3d.html">
+          <span class="label">Mediatype</span>
+          3D objecten <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="rule"></div>
+
+
+    </article>
+
+    <footer>© Artlib — tutorialsite</footer>
+  </div>
+</body>
+</html>

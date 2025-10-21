@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Best Practices (under construction) · Artlib Tutorial</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <script defer src="assets/app.js"></script>
+
+  <style>
+    /* Stijl voor placeholder media */
+    .media-block {
+      margin: 24px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f6f6f6;
+      border: 1px solid #e4e4e4;
+      text-align: center;
+      padding: 10px;
+    }
+    .media-block img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .media-block figcaption {
+      color: #5b5b5f;
+      font-size: .9rem;
+      margin-top: 6px;
+    }
+    .example {
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .example h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      color: #111;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Bovenbalk -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">ARTLIB TUTORIAL</div>
+      <div class="search">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15z"
+                stroke="#6c6c70" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="search" placeholder="Zoek op deze site…" />
+        <div class="results"></div>
+      </div>
+      <a class="btn" href="Artlib-app.html">← De Artlib App</a>
+    </div>
+  </div>
+
+  <!-- Inhoud -->
+  <div class="container">
+    <article class="page">
+      <h1>Best Practices</h1>
+      <div class="rule"></div>
+
+      <section>
+        <h2>Exhibition</h2>
+        <figure class="media-block">
+          <img src="assets/img/bestpractice-exhibition.jpg" alt="Screen record best practice Exhibition">
+          <figcaption>[Screen record best practice Exhibition]</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Tour</h2>
+        <figure class="media-block">
+          <img src="assets/img/bestpractice-tour.jpg" alt="Screen record best practice Tour">
+          <figcaption>[Screen record best practice Tour]</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Depot</h2>
+        <figure class="media-block">
+          <img src="assets/img/bestpractice-depot.jpg" alt="Screen record best practice Depot">
+          <figcaption>[Screen record best practice Depot]</figcaption>
+        </figure>
+      </section>
+
+      <div class="rule"></div>
+
+      <h2>Voorbeelden</h2>
+
+      <div class="example">
+        <h3>Exhibition – Portret met audio en detailfoto</h3>
+        <p>Bij een portret wordt audio toegevoegd waarin het geportretteerde familielid zelf spreekt, plus een detailfoto van de kleding en een link naar een archiefpagina.</p>
+      </div>
+
+      <div class="example">
+        <h3>Tour – Meertalige route</h3>
+        <p>Een museum maakt een AR-route met tien hotspots. Bij één hotspot staat een beeld van een oude bisschop. In het Nederlands horen bezoekers een historisch verhaal. In het Engels krijgen ze een ingekorte versie met extra context over de rol van de bisschop in Europa.</p>
+      </div>
+
+      <div class="example">
+        <h3>Depot – Virtuele toegang</h3>
+        <p>Een museum toont een foto van de Depot marker. In de zaal is wel een deur naar het depot, maar die blijft altijd gesloten. Via Artlib verschijnt de gehele kunstcollectie en kan de bezoeker de kunstwerken van dichtbij bekijken.</p>
+      </div>
+
+      <div class="example">
+        <h3>Tour – Stadsroute met 3D-reconstructie</h3>
+        <p>Een stadsmuseum maakt een route langs oude gebouwen. Bij elk waypoint vertelt een voice-over het verhaal, en bij de ruïne verschijnt een 3D-reconstructie van hoe het er vroeger uitzag.</p>
+      </div>
+
+    </article>
+
+    <footer>© Artlib — tutorialsite</footer>
+  </div>
+</body>
+</html>

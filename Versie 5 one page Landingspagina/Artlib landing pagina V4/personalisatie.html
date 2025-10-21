@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Personalisatie · Artlib Tutorial</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <script defer src="assets/app.js"></script>
+
+  <style>
+    /* Extra brede knop */
+    .btnrow.wide {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+    }
+    .btnrow.wide .btn {
+      font-size: 1.2rem;
+      padding: 22px 48px;
+      border-radius: 14px;
+      font-weight: 700;
+      width: 80%;
+      text-align: center;
+    }
+    .btnrow.wide .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+    @media (max-width: 700px) {
+      .btnrow.wide .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Bovenbalk -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">ARTLIB TUTORIAL</div>
+      <div class="search">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15z"
+                stroke="#6c6c70" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="search" placeholder="Zoek op deze site…" />
+        <div class="results"></div>
+      </div>
+      <a class="btn" href="Index.html">← Home</a>
+    </div>
+  </div>
+
+  <!-- Inhoud -->
+  <div class="container">
+    <article class="page">
+      <h1>Personalisatie</h1>
+      <div class="rule"></div>
+
+      <p>Er is binnen Artlib veel ruimte om de huisstijl van het museum terug te laten komen.</p>
+
+      <h2>Profielinformatie</h2>
+      <p>Onder Profielinformatie kan een museum de volgende gegevens aanpassen:</p>
+      <ul class="bullets">
+        <li><strong>Naam</strong>: de weergave van de museumnaam in de Artlib app.</li>
+        <li><strong>Logo</strong>: het logo wordt getoond in de mediapanelen tijdens de projecten Exhibition en Tour. Zo blijft de huisstijl van het museum behouden tijdens de verschillende rondleidingen binnen, en buiten het museum.</li>
+        <li><strong>Cover museum</strong>: de cover is de afbeelding die de bezoekers zien als ze de museumpagina openen in de Artlib app.</li>
+        <li><strong>Museumlocatie</strong>: door de juiste GPS-locatie in te vullen, opent de Artlib app altijd de juiste museumpagina wanneer bezoekers fysiek aanwezig zijn. Deze GPS-locatie wordt ook als metadata meegegeven aan kunstwerken.</li>
+      </ul>
+
+      <div class="rule"></div>
+        <!-- Brede knop -->
+      <div class="btnrow wide" aria-label="Volgende pagina">
+        <a class="btn" href="multi-language.html">Multi language <span class="arrow">→</span></a>
+      <div class="rule"></div>
+
+      <!-- Placeholder afbeelding -->
+      <figure style="margin:0">
+        <img src="assets/img/Personalisatie.jpg"
+             alt="Algemene foto Artlib (placeholder)"
+             style="max-width:100%;height:auto;border-radius:8px"/>
+        <figcaption style="color:#5b5b5f;margin-top:8px">[Algemene foto Artlib — placeholder]</figcaption>
+      </figure>
+
+      <div class="rule"></div>
+
+    
+    </article>
+
+    <footer>© Artlib — tutorialsite</footer>
+  </div>
+</body>
+</html>

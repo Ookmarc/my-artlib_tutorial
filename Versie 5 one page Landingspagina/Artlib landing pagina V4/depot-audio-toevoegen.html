@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Audio toevoegen aan depot · Artlib Tutorial</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <script defer src="assets/app.js"></script>
+
+  <style>
+    /* Introductieblok */
+    .intro {
+      background: #fafafa;
+      border: 1px solid #e6e6e8;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 14px 0 24px;
+    }
+
+    /* Stappenoverzicht */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .step-card {
+      background: #fff;
+      border: 1px solid #e6e6e8;
+      border-radius: 14px;
+      padding: 18px 20px;
+      position: relative;
+      transition: transform .15s ease, box-shadow .2s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,.05);
+    }
+
+    .step-card .number {
+      position: absolute;
+      top: -14px; left: -14px;
+      background: #0b0b0c;
+      color: #fff;
+      font-weight: 800;
+      border-radius: 50%;
+      width: 34px; height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,.15);
+    }
+
+    .step-card h3 {
+      margin-top: 6px;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: #5b5b5f;
+      font-size: .97rem;
+      line-height: 1.45;
+    }
+
+    /* Placeholder afbeelding */
+    figure.placeholder {
+      margin: 26px 0 10px;
+      text-align: center;
+    }
+    figure.placeholder img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid #e6e6e8;
+      background: #f6f6f6;
+    }
+    figure.placeholder figcaption {
+      font-size: .9rem;
+      color: #5b5b5f;
+      margin-top: 6px;
+    }
+
+    /* Knoppen onderaan */
+    .btnrow.big {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .btnrow.big .btn {
+      padding: 16px 22px;
+      border-radius: 14px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">ARTLIB TUTORIAL</div>
+      <div class="search">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15z"
+                stroke="#6c6c70" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="search" placeholder="Zoek op deze site…"/>
+        <div class="results"></div>
+      </div>
+      <a class="btn" href="depot.html">← Terug naar Depot</a>
+    </div>
+  </div>
+
+  <!-- Inhoud -->
+  <div class="container">
+    <article class="page">
+      <h1>Audio toevoegen aan depot</h1>
+      <div class="rule"></div>
+
+      <div class="intro">
+        <p>In het projecttype <strong>Depot</strong> is het mogelijk om bij elk getoond kunstwerk <strong>audio</strong> af te spelen.  
+        De audio wordt toegevoegd aan het kunstwerk in de <em>Library</em> en vervolgens ingesteld op <strong>autoplay</strong>.</p>
+        <p><strong>Let op:</strong> in de projectinstellingen zelf is geen knop beschikbaar om audio toe te voegen.  
+        De koppeling verloopt altijd via de <em>Art Library</em>.</p>
+      </div>
+
+      <!-- Stappenoverzicht -->
+      <section class="steps-grid" aria-label="Stappenplan audio toevoegen">
+        <div class="step-card">
+          <div class="number">1</div>
+          <h3>Selecteer het kunstwerk</h3>
+          <p>Open de <strong>Art Library</strong> en kies het kunstwerk waaraan je audio wilt koppelen.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="number">2</div>
+          <h3>Klik op <em>Add Media</em></h3>
+          <p>Gebruik deze knop om nieuwe media aan het geselecteerde kunstwerk toe te voegen.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="number">3</div>
+          <h3>Kies de juiste audio</h3>
+          <p>Upload een <strong>.mp3</strong>-bestand van maximaal 25 MB.  
+          Controleer of de kwaliteit goed is voor afspelen in de app.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="number">4</div>
+          <h3>Schakel <em>Autoplay</em> in</h3>
+          <p>Zet de audio op automatisch afspelen, zodat het fragment start zodra het kunstwerk in beeld komt in de AR-weergave.</p>
+        </div>
+      </section>
+
+      <p>De audio speelt nu automatisch af bij elk kunstwerk binnen het depot.  
+      Zo kun je bezoekers extra context of een gesproken toelichting geven bij de collectie, zelfs in ruimtes die normaal gesloten blijven.</p>
+
+      <figure class="placeholder">
+        <img src="assets/img/depot-audio-placeholder.jpg" alt="Voorbeeld: audio toevoegen binnen Depot (placeholder)">
+        <figcaption>[foto depot aanmaken]</figcaption>
+      </figure>
+
+      <div class="rule"></div>
+
+      <!-- Navigatieknoppen -->
+      <div class="btnrow big">
+        <a class="btn" href="depot-basisinstellingen.html">← Basisinstellingen</a>
+        <a class="btn" href="depot.html">Terug naar Depot overzicht →</a>
+      </div>
+    </article>
+
+    <footer>© Artlib — tutorialsite</footer>
+  </div>
+</body>
+</html>

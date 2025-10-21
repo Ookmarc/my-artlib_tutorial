@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Museum Editor · Artlib Tutorial</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <script defer src="assets/app.js"></script>
+
+  <style>
+    /* Grotere knoppen met achtergrondafbeeldingen */
+    .btnrow.large {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: flex-start;
+      margin-top: 32px;
+    }
+
+    .btnrow.large .btn {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 22px 28px;
+      width: 320px;
+      height: 180px;
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      text-decoration: none;
+      transition: transform .15s ease, box-shadow .3s ease;
+    }
+
+    .btnrow.large .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      transition: background .3s ease;
+      z-index: 1;
+    }
+
+    .btnrow.large .btn:hover::before {
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .btnrow.large .btn span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .btnrow.large .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 700px) {
+      .btnrow.large {
+        flex-direction: column;
+      }
+      .btnrow.large .btn {
+        width: 100%;
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Bovenbalk -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">ARTLIB TUTORIAL</div>
+      <div class="search">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15z"
+                stroke="#6c6c70" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="search" placeholder="Zoek op deze site…" />
+        <div class="results"></div>
+      </div>
+      <a class="btn" href="Index.html">← Home</a>
+    </div>
+  </div>
+
+  <!-- Inhoud -->
+  <div class="container">
+    <article class="page">
+      <h1>Museum editor</h1>
+      <div class="rule"></div>
+
+      <p><strong>Navigeer naar: Projects &gt; Add Project</strong></p>
+      <p>Wanneer alle kunstwerken en mediatypes zijn geüpload kan er een project worden aangemaakt. Alle ervaringen in Artlib worden gecreëerd in drie projecttypes:</p>
+
+
+      <!-- Knoppen met afbeeldingen -->
+      <div class="btnrow large" aria-label="Projecttypes">
+        <a class="btn" href="exhibition.html" style="background-image:url('assets/img/exhibition.jpg')">
+          <span>Exhibition</span>
+        </a>
+        <a class="btn" href="tour.html" style="background-image:url('assets/img/tour.jpg')">
+          <span>Tour</span>
+        </a>
+        <a class="btn" href="depot.html" style="background-image:url('assets/img/depot.jpg')">
+          <span>Depot</span>
+        </a>
+      </div>
+    </article>
+
+    <footer>© Artlib — tutorialsite</footer>
+  </div>
+</body>
+</html>

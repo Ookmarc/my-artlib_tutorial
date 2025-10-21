@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Tour · Artlib Tutorial</title>
+<link rel="stylesheet" href="assets/style.css"/>
+<script defer src="assets/app.js"></script>
+<style>
+.excel-wrap{margin:20px 0 28px;overflow-x:auto}
+table.excel{width:100%;border-collapse:collapse;border:2px solid #000;background:#fff;font-size:15px}
+.excel th,.excel td{border:1px solid #000;padding:8px 10px;text-align:left;vertical-align:middle;white-space:nowrap}
+.excel thead th{background:#bfbfbf;font-weight:800}
+.excel .labelcell{background:#d9d9d9;font-weight:700;width:200px}
+.excel tbody tr:nth-child(even) td{background:#f4f4f4}
+.excel td.icon{text-align:center;width:180px}
+.table-title{margin:18px 0 8px;font-weight:800}
+.media-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+.media-tile{display:flex;align-items:center;justify-content:center;min-height:110px;padding:14px 16px;border-radius:12px;text-decoration:none;font-weight:800;color:#0b0b0c;border:1px solid #e8e8e6;background:#efefe9;transition:transform .08s ease,box-shadow .2s ease,background .2s ease}
+.media-tile:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.1);background:#e7e7e1}
+.media-tile .arrow{margin-left:6px;font-weight:800}
+@media(max-width:1100px){.media-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.media-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.media-grid{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">ARTLIB TUTORIAL</div>
+    <div class="search">
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15z" stroke="#6c6c70" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="search" placeholder="Zoek op deze site…"/>
+      <div class="results"></div>
+    </div>
+    <a class="btn" href="museum-editor.html">← Museum editor</a>
+  </div>
+</div>
+
+<div class="container">
+<article class="page">
+<h1>Tour</h1>
+<div class="rule"></div>
+
+<p><strong>Om routes te maken</strong> gebruik je het projecttype <strong>Tour</strong>. De app herkent waar iemand loopt, en activeert media of kunstwerken zodra de bezoeker een waypoint bereikt.</p>
+<p><strong>Elke waypoint</strong> kan verrijkt worden met verschillende soorten media, zoals:</p>
+<ul>
+<li>Tekst</li>
+<li>Audio</li>
+<li>Afbeeldingen</li>
+<li>Video</li>
+<li>Object informatie</li>
+<li>Call to action</li>
+<li>3D modellen</li>
+</ul>
+<p>Hierdoor kunnen bezoekers tijdens een wandeling door de stad, tuin of omgeving buiten het museum kunst en verhalen ontdekken op specifieke plekken.</p>
+<p><strong>Let op:</strong> GPS kan in smalle straten of dichte bebossing onnauwkeurig zijn. Zorg daarom voor een ruime “range” (straal) waarin de media wordt geactiveerd, zodat bezoekers niet gefrustreerd raken als het punt niet precies klopt.</p>
+
+<h2 class="table-title">Beschikbaarheid per mediatype</h2>
+<div class="excel-wrap">
+<table class="excel" aria-label="Tour matrix">
+<thead>
+<tr><th class="labelcell">Tour</th><th>Infopanel</th><th>Autoplay</th></tr>
+</thead>
+<tbody>
+<tr><td class="labelcell">Audio</td><td class="icon">✔️</td><td class="icon">✔️</td></tr>
+<tr><td class="labelcell">Video</td><td class="icon">✔️</td><td class="icon">✔️</td></tr>
+<tr><td class="labelcell">Call To Action</td><td class="icon">✔️</td><td class="icon">❌</td></tr>
+<tr><td class="labelcell">Image</td><td class="icon">✔️</td><td class="icon">❌</td></tr>
+<tr><td class="labelcell">Text</td><td class="icon">✔️</td><td class="icon">❌</td></tr>
+<tr><td class="labelcell">Animation</td><td class="icon">❌</td><td class="icon">❌</td></tr>
+<tr><td class="labelcell">3D</td><td class="icon">❌</td><td class="icon">✔️</td></tr>
+<tr><td class="labelcell">Object info</td><td class="icon">✔️</td><td class="icon">❌</td></tr>
+</tbody>
+</table>
+</div>
+<br>
+<a class="media-tile" href="Tour-aanmaken.html">Tour aanmaken<span class="arrow">→</span></a>
+<br>
+
+<h2>Mediatypes</h2>
+<div class="media-grid">
+  <a class="media-tile" href="audio.html">Audio<span class="arrow">→</span></a>
+  <a class="media-tile" href="video.html">Video<span class="arrow">→</span></a>
+  <a class="media-tile" href="afbeelding.html">Afbeelding<span class="arrow">→</span></a>
+  <a class="media-tile" href="tekst.html">Tekst<span class="arrow">→</span></a>
+  <a class="media-tile" href="object-info.html">Object info<span class="arrow">→</span></a>
+  <a class="media-tile" href="call-to-action.html">Call to action<span class="arrow">→</span></a>
+  <a class="media-tile" href="object-3d.html">3D modellen<span class="arrow">→</span></a>
+  <a class="media-tile" href="animatie.html">Animatie<span class="arrow">→</span></a>
+</div>
+
+<footer>© Artlib — tutorialsite</footer>
+</div>
+</body>
+</html>

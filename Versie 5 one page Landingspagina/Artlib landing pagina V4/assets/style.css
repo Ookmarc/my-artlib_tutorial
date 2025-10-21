@@ -1,0 +1,97 @@
+/* === Combined stylesheet === */
+/* Base: 1style.css (editorial/content pages) */
+
+:root{
+  --bg:#f8f8f6; --text:#0b0b0c; --muted:#5b5b5f; --brand:#0b0b0c; --accent:#0b5cff;
+  --line:#e8e8e6; --chip:#efefe9;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 system-ui, -apple-system, Segoe UI, Inter, Roboto}
+a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+/* Top bar with search (minimal) */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(248,248,246,.85);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:16px;max-width:980px;margin:0 auto;padding:14px 16px}
+.brand{font-weight:800;letter-spacing:.2px;font-size:14px;text-transform:uppercase}
+.search{flex:1;position:relative}
+.search input{width:100%;padding:12px 44px;border:1px solid var(--line);border-radius:24px;background:#fff;color:var(--text);outline:none}
+.search .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.6}
+.results{position:absolute;top:50px;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.06);max-height:320px;overflow:auto;display:none}
+.results a{display:block;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none}
+.results a:last-child{border-bottom:none}
+.results em{background:rgba(11,92,255,.1);padding:0 4px;border-radius:4px}
+/* Page layout */
+.container{max-width:980px;margin:0 auto;padding:28px 16px}
+h1{font-size:48px;line-height:1.1;margin:20px 0 12px;font-weight:800;letter-spacing:-.02em}
+.lead{font-size:20px;color:#262629;margin:8px 0 22px}
+.page p{margin:12px 0;color:#232326}
+.page h2{margin:28px 0 12px;font-size:20px}
+.bullets{margin:10px 0 22px;padding-left:22px}
+.bullets li{margin:6px 0}
+.rule{height:1px;background:var(--line);margin:26px 0}
+
+/* --- Flat highlight buttons --- */
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.btn{background:var(--chip);padding:12px 18px;border-radius:6px;color:var(--text);font-weight:700;text-decoration:none;transition:background .2s ease, transform .05s ease}
+.btn:hover{background:#e0e0da;transform:translateY(-1px)}
+.btn .arrow{transition:transform .15s ease}
+.btn:hover .arrow{transform:translateX(3px)}
+
+
+/* Add-on: Landing tiles module */
+
+/* ==============================
+   Landing Tiles (scoped)
+   Add class="landing" on <body> of the landing page
+   ============================== */
+
+.landing .topbar{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line, #e8e8e6)}
+.landing .topbar .wrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px 16px}
+.landing .brand{font-weight:900;letter-spacing:.05em;font-size:14px;text-transform:uppercase}
+.landing .search{flex:1;position:relative}
+.landing .search input{width:100%;padding:12px 44px;border:1px solid var(--line, #e8e8e6);border-radius:999px;background:#fff;color:#0b0b0c;outline:none}
+.landing .search .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.6}
+.landing .results{position:absolute;top:50px;left:0;right:0;background:#fff;border:1px solid var(--line, #e8e8e6);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.06);max-height:320px;overflow:auto;display:none}
+.landing .results a{display:block;padding:12px 14px;border-bottom:1px solid var(--line, #e8e8e6);color:#0b0b0c;text-decoration:none}
+.landing .results a:last-child{border-bottom:none}
+.landing .results em{background:#000;color:#fff;padding:0 4px;border-radius:3px}
+
+.landing .spacer{height:60px}
+.landing .viewport{height:100vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+
+.landing .tile{
+  position:relative;
+  border:1.5px solid #0b0b0c;
+  margin:0;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-start;
+  transition:transform .08s ease, box-shadow .2s ease;
+  color:#fff;
+}
+.landing .tile::before{
+  content:"";
+  position:absolute;inset:0;
+  background:rgba(0,0,0,0.45);
+  transition:background .3s ease;
+}
+.landing .tile:hover::before{background:rgba(0,0,0,0.25);}
+.landing .tile .inner,
+.landing .tile .label,
+.landing .tile .cta{position:relative;z-index:2}
+.landing .tile .label{position:absolute;top:14px;left:14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#f1f1f1}
+.landing .tile h2{margin:0 0 16px;font-size:28px;line-height:1.15;font-weight:900;letter-spacing:-.01em}
+.landing .tile .cta{position:absolute;right:14px;bottom:14px;border:1.5px solid #fff;border-radius:999px;padding:8px 12px;font-weight:700;color:#fff;text-decoration:none}
+.landing .tile .cta:hover{background:#fff;color:#000;}
+.landing .tile:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.15);}
+
+@media (max-width:860px){
+  .landing .viewport{grid-template-columns:1fr;grid-template-rows:repeat(4,1fr)}
+  .landing .tile h2{font-size:22px}
+  .landing .spacer{height:56px}
+}

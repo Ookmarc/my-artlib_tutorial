@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Toestemming · Artlib Tutorial</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <script defer src="assets/app.js"></script>
+
+  <style>
+    /* Placeholder afbeeldingen onderaan in een nette grid */
+    .ph-grid{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .ph-grid figure{margin:0}
+    .ph-grid img{
+      width:100%;
+      height:auto;
+      border-radius:10px;
+      display:block;
+      border:1px solid #e5e5e5;
+      background:#f7f7f7;
+      object-fit:cover;
+      aspect-ratio: 4/3; /* consistente kaarten */
+    }
+    .ph-grid figcaption{
+      font-size:.9rem;
+      color:#5b5b5f;
+      margin-top:6px;
+    }
+    @media (max-width: 900px){
+      .ph-grid{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Bovenbalk -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">ARTLIB TUTORIAL</div>
+      <div class="search">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15z"
+                stroke="#6c6c70" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="search" placeholder="Zoek op deze site…" />
+        <div class="results"></div>
+      </div>
+      <a class="btn" href="Artlib-app.html">← De Artlib App</a>
+    </div>
+  </div>
+
+  <!-- Inhoud -->
+  <div class="container">
+    <article class="page">
+      <h1>Toestemming</h1>
+      <div class="rule"></div>
+
+      <p>Bij het eerste gebruik vraagt de app om toegang tot:</p>
+      <ul class="bullets">
+        <li><strong>Camera</strong>: nodig om kunstwerken te scannen.</li>
+        <li><strong>Locatie</strong>: om buitentours te kunnen volgen.</li>
+        <li><strong>Notificaties</strong>: wordt nog geen gebruik van gemaakt.</li>
+      </ul>
+
+      <h2>Voorbeeld</h2>
+      <p>Stel: je loopt door de stad en één van de musea heeft buiten een route uitgezet. Dankzij de locatie-instelling zie je dat je in de buurt van een AR-kunstwerk komt.</p>
+
+      <div class="rule"></div>
+
+      <!-- Placeholder-afbeeldingen -->
+      <div class="ph-grid" aria-label="Voorbeelden toestemmingen">
+        <figure>
+          <img src="assets/img/toestemmingen1.jpg" alt="Voorbeeld toestemmingen 1 (placeholder)"/>
+          <figcaption>[toestemmingen1]</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/toestemmingen2.jpg" alt="Voorbeeld toestemmingen 2 (placeholder)"/>
+          <figcaption>[toestemmingen2]</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/toestemmingen3.jpg" alt="Voorbeeld toestemmingen 3 (placeholder)"/>
+          <figcaption>[toestemmingen 3]</figcaption>
+        </figure>
+      </div>
+      <!-- Tip: vervang bovenstaande src-paden door je eigen beelden.
+           Gebruik bij voorkeur consistente bestandsnamen, bijv. 'toestemmingen1.jpg', 'toestemmingen2.jpg', 'toestemmingen3.jpg'. -->
+    </article>
+
+    <footer>© Artlib — tutorialsite</footer>
+  </div>
+</body>
+</html>

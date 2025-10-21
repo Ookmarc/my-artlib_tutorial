@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Tour aanmaken · Artlib Tutorial</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <script defer src="assets/app.js"></script>
+
+  <style>
+    /* ——— Timeline-stappen, afgestemd op bestaande site-stijl ——— */
+    .timeline {
+      position: relative;
+      margin: 18px 0 8px;
+      padding-left: 32px; /* ruimte voor lijn + bullets */
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #e6e6e8; /* lijnkleur sluit aan op .rule / borders */
+    }
+    .t-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 14px 16px 14px 18px;
+      margin: 0 0 12px;
+      background: #fafafa;
+      border: 1px solid #e6e6e8;
+      border-radius: 14px;
+    }
+    .t-step:nth-child(even){ background:#fff }
+    .t-step .dot {
+      position: absolute;
+      left: -27px;
+      top: 18px;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #0b0b0c;
+      display: grid;
+      place-items: center;
+      font-size: .9rem; font-weight: 800;
+    }
+    .t-step h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+    .t-step p { margin: 0; color: #5b5b5f }
+    .btnrow { margin-top: 16px; display:flex; gap:12px; flex-wrap:wrap }
+    @media (max-width: 600px){
+      .timeline { padding-left: 28px }
+      .t-step { padding-left: 16px }
+      .t-step .dot { left: -25px }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Bovenbalk (zelfde als andere pagina's) -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">ARTLIB TUTORIAL</div>
+      <div class="search">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15z" stroke="#6c6c70" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="search" placeholder="Zoek op deze site…"/>
+        <div class="results"></div>
+      </div>
+      <a class="btn" href="tour.html">← Terug naar Tour</a>
+    </div>
+  </div>
+
+  <!-- Inhoud -->
+  <div class="container">
+    <article class="page">
+      <h1>Tour aanmaken</h1>
+      <div class="rule"></div>
+
+      <p class="lede">Volg dit overzichtelijke stappenplan om een Tour op te zetten, waypoints te plaatsen en media toe te voegen.</p>
+
+      <!-- Timeline / Stappenplan -->
+      <section class="timeline" aria-label="Stappenplan Tour aanmaken">
+        <div class="t-step">
+          <div class="dot">1</div>
+          <h3>Klik op Save Tour</h3>
+          <p>Maak een nieuwe Tour aan en sla de basis op.</p>
+        </div>
+
+        <div class="t-step">
+          <div class="dot">2</div>
+          <h3>Kies waypoints op de kaart</h3>
+          <p>Plaats de locaties waar media of kunstwerken geactiveerd worden.</p>
+        </div>
+
+        <div class="t-step">
+          <div class="dot">3</div>
+          <h3>Klik op Generate Route</h3>
+          <p>Laat de route tussen de gekozen waypoints automatisch berekenen.</p>
+        </div>
+
+        <div class="t-step">
+          <div class="dot">4</div>
+          <h3>Geef elke waypoint een naam om later de juiste media aan toe te voegen</h3>
+        </div>
+
+        <div class="t-step">
+          <div class="dot">5</div>
+          <h3>Klik op Save Route</h3>
+        </div>
+
+        <div class="t-step">
+          <div class="dot">6</div>
+          <h3>Add media opent de media library</h3>
+          <p>Selecteer alle mediatypes die je op deze waypoint wilt laten zien. <strong>Alle media, behalve 3D modellen</strong>, worden in een contentpaneel getoond op deze locatie.</p>
+        </div>
+
+        <div class="t-step">
+          <div class="dot">7</div>
+          <h3>De Thumbnail wordt op de routekaart getoond bij deze Waypoint</h3>
+        </div>
+
+        <div class="t-step">
+          <div class="dot">8</div>
+          <h3>Selecteer de Range</h3>
+          <p>Maak de media beschikbaar wanneer de bezoeker binnen de geselecteerde straal is.</p>
+        </div>
+
+        <div class="t-step">
+          <div class="dot">9</div>
+          <h3>Optioneel</h3>
+          <p>Voeg de naam van een artiest en het jaartal van het kunstwerk toe om deze in het contentpaneel te laten zien.</p>
+        </div>
+
+        <div class="t-step">
+          <div class="dot">10</div>
+          <h3>Klik Save media om de Waypoint op te slaan</h3>
+        </div>
+
+        <div class="t-step">
+          <div class="dot">11</div>
+          <h3>Herhaal de stappen bij de volgende Waypoints</h3>
+        </div>
+
+        <div class="t-step">
+          <div class="dot">12</div>
+          <h3>Klik op Save Tour</h3>
+        </div>
+      </section>
+
+      <div class="rule"></div>
+
+      <!-- Handige acties in dezelfde knoppenstijl -->
+      <div class="btnrow">
+        <a class="btn" href="tour.html">← Terug naar Tour</a>
+        <a class="btn" href="media-toevoegen.html">Media toevoegen →</a>
+        <a class="btn" href="object-3d.html">3D modellen →</a>
+        <a class="btn" href="#" onclick="window.print()">Stappenplan printen</a>
+      </div>
+    </article>
+
+    <footer>© Artlib — tutorialsite</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Kunst toevoegen · Artlib Tutorial</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <script defer src="assets/app.js"></script>
+
+  <style>
+    /* Extra stijl voor knoppenrij onderaan */
+    .btnrow.bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: flex-start;
+      margin-top: 28px;
+    }
+    .btnrow.bottom .btn {
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 16px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s ease;
+    }
+    .btnrow.bottom .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    }
+    @media (max-width: 700px) {
+      .btnrow.bottom {
+        flex-direction: column;
+      }
+      .btnrow.bottom .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Bovenbalk -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">ARTLIB TUTORIAL</div>
+      <div class="search">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15z"
+                stroke="#6c6c70" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="search" placeholder="Zoek op deze site…" />
+        <div class="results"></div>
+      </div>
+      <a class="btn" href="portal.html">← De Portal</a>
+    </div>
+  </div>
+
+  <!-- Inhoud -->
+  <div class="container">
+    <article class="page">
+      <h1>Kunst toevoegen</h1>
+      <div class="rule"></div>
+
+      <p>Een kunstcollectie kan geïmporteerd of handmatig worden toegevoegd. De optie om een collectie te importeren staat in het menu. In dit hoofdstuk wordt uitgelegd hoe je kunstwerken <strong>handmatig</strong> kan toevoegen.</p>
+
+      <h2>Navigatie</h2>
+      <p><strong>Library &gt; Art &gt; Add Art</strong> — hier kun je kunstwerken handmatig toevoegen.</p>
+
+      <h2>Velden</h2>
+      <ul class="fieldlist bullets">
+        <li><strong>Type</strong>: bovenaan het scherm kies je het type kunstwerk dat je wilt toevoegen (bijv. schilderij, foto of sculptuur).</li>
+        <li><strong>Title</strong>: de titel van het kunstwerk.</li>
+        <li><strong>Artiest</strong>: de naam van de kunstenaar.</li>
+        <li><strong>Year</strong>: de datum wanneer het werk is gemaakt.</li>
+        <li><strong>Width / Height</strong>: de hoogte en breedte van het kunstwerk. <span class="hint">Deze afmetingen worden gebruikt in het projecttype <em>Depot</em> om het werk op ware grootte te tonen.</span></li>
+        <li><strong>GPS X / Y</strong>: de locatie van het kunstwerk. <span class="hint">Deze staat standaard op de locatie van het museum.</span></li>
+      </ul>
+
+      <div class="rule"></div>
+
+      <!-- Knoppen onderaan -->
+      <div class="btnrow bottom" aria-label="Vervolgacties">
+        <a class="btn" href="afbeelding-toevoegen.html">Afbeelding toevoegen →</a>
+        <a class="btn" href="collectie-beheren.html">Collectie beheren →</a>
+        <a class="btn" href="collectie-importeren.html">Collectie importeren →</a>
+      </div>
+    </article>
+
+    <footer>© Artlib — tutorialsite</footer>
+  </div>
+</body>
+</html>
